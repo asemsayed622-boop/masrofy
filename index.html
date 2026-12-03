@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masrofy | Personal Finance</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="scrept.js" defer></script>
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE -->
+
+    <section id="loginPage" class="login-page">
+        <div class="login-container">
+
+            <div class="login-image">
+                <div class="welcome-text">
+                    <span>GROW AT YOUR OWN PACE</span>
+                    <h1>Small steps. Big futures.</h1>
+                    <p>Every small financial decision is a chance to grow.</p>
+                </div>
+            </div>
+
+            <div class="login-form">
+
+                <div class="brand">
+                    <span class="brand-icon">✳</span>
+                    <div>
+                        <h2>Masrofy</h2>
+                        <small>PERSONAL FINANCE</small>
+                    </div>
+                </div>
+
+                <span class="subtitle">YOUR MONEY, YOUR WAY</span>
+                <h1>Welcome back!</h1>
+                <p>Take control of your financial future.</p>
+
+                <form id="loginForm">
+
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                        <button type="button" id="showPassword">Show</button>
+                    </div>
+
+                    <button type="submit" class="login-button">Sign in</button>
+
+                </form>
+
+                <p class="login-note">Welcome!Your journey starts here</p>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- MAIN APPLICATION -->
+
+    <div id="app" class="app" hidden>
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <span class="brand-icon">✳</span>
+                <div>
+                    <h2>Masrofy</h2>
+                    <small>PERSONAL FINANCE</small>
+                </div>
+            </div>
+
+            <span class="menu-title">WORKSPACE</span>
+
+            <nav>
+                <button class="nav-button active" data-page="dashboard">Dashboard</button>
+                <button class="nav-button" data-page="expenses">Expenses</button>
+                <button class="nav-button" data-page="calculator">Savings Calculator</button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="themeButton" class="nav-button">Toggle Theme</button>
+                <button id="logoutButton" class="nav-button">Sign out</button>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="header">
+                <div>
+                    <span class="subtitle">MASROFY / PERSONAL FINANCE</span>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <span id="today"></span>
+            </header>
+
+
+            <!-- DASHBOARD -->
+
+            <section id="dashboard" class="page">
+
+                <div class="hero">
+                    <div class="hero-text">
+                        <span>A LITTLE BETTER EVERY DAY</span>
+                        <h1>Manage your money. Grow your dreams.</h1>
+                        <p>A clearer view of your financial future.</p>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <h2>Financial Overview</h2>
+                    <input type="month" id="selectedMonth" aria-label="Select month">
+                </div>
+
+
+                <!-- FINANCIAL STATISTICS -->
+
+                <div class="stats-grid">
+
+                    <div class="card stat-card">
+                        <span>Monthly Expenses</span>
+                        <h2 id="totalExpenses">EGP 0</h2>
+                        <small>Total recorded spending</small>
+                    </div>
+
+                    <div class="card stat-card">
+                        <span>Monthly Budget</span>
+                        <input type="number" id="budgetInput" value="5000" min="1" aria-label="Monthly budget">
+
+                        <div class="progress-bar">
+                            <div id="budgetProgress"></div>
+                        </div>
+
+                        <small id="budgetWarning"></small>
+                    </div>
+
+                    <div class="card stat-card">
+                        <span>Remaining Balance</span>
+                        <h2 id="remainingBalance">EGP 0</h2>
+                        <small>Available to spend</small>
+                    </div>
+
+                </div>
+
+
+                <!-- CHART -->
+
+                <div class="dashboard-grid">
+
+                    <div class="card">
+
+                        <h2>Spending by Category</h2>
+
+                        <div class="chart-container">
+
+                            <div class="chart-wrapper">
+                                <canvas id="expenseChart" width="240" height="240" role="img" aria-label="Expenses by category"></canvas>
+
+                                <div class="chart-center">
+                                    <span>Total</span>
+                                    <strong id="chartTotal">EGP 0</strong>
+                                </div>
+                            </div>
+
+                            <div id="chartLegend"></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ADD EXPENSE -->
+
+                    <div class="card">
+
+                        <h2>Add an Expense</h2>
+
+                        <form id="expenseForm">
+
+                            <div class="form-grid">
+
+                                <div>
+                                    <label for="expenseName">Expense Name</label>
+                                    <input type="text" id="expenseName" placeholder="e.g. Lunch" required>
+                                </div>
+
+                                <div>
+                                    <label for="expenseAmount">Amount (EGP)</label>
+                                    <input type="number" id="expenseAmount" min="0.01" step="0.01" required>
+                                </div>
+
+                                <div>
+                                    <label for="expenseCategory">Category</label>
+                                    <select id="expenseCategory">
+                                        <option>Food</option>
+                                        <option>Transport</option>
+                                        <option>Bills</option>
+                                        <option>Entertainment</option>
+                                        <option>Shopping</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="expenseDate">Date</label>
+                                    <input type="date" id="expenseDate" required>
+                                </div>
+
+                            </div>
+
+                            <button type="submit" class="primary-button">Add Expense</button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECENT EXPENSES -->
+
+                <div class="card">
+
+                    <div class="section-heading">
+                        <h2>Recent Expenses</h2>
+                        <button class="secondary-button" data-page="expenses">View All</button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Expense</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentExpenses"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- EXPENSES PAGE -->
+
+            <section id="expenses" class="page" hidden>
+
+                <div class="card">
+
+                    <div class="section-heading">
+                        <h2>All Expenses</h2>
+                        <button id="exportButton" class="primary-button">Export CSV</button>
+                    </div>
+
+                    <div class="filter-bar">
+
+                        <input type="search" id="searchExpense" placeholder="Search expenses..." aria-label="Search expenses">
+
+                        <select id="categoryFilter" aria-label="Filter by category">
+                            <option value="All">All Categories</option>
+                            <option>Food</option>
+                            <option>Transport</option>
+                            <option>Bills</option>
+                            <option>Entertainment</option>
+                            <option>Shopping</option>
+                            <option>Other</option>
+                        </select>
+
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Expense</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="allExpenses"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SAVINGS CALCULATOR -->
+
+            <section id="calculator" class="page" hidden>
+
+                <div class="hero calculator-hero">
+                    <div class="hero-text">
+                        <span>INVEST IN YOUR FUTURE</span>
+                        <h1>Make your dreams a reality.</h1>
+                        <p>Start saving with a clear financial plan.</p>
+                    </div>
+                </div>
+
+                <div class="card calculator-card">
+
+                    <h2>Savings Calculator</h2>
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="savingGoal">Savings Goal (EGP)</label>
+                            <input type="number" id="savingGoal" value="20000" min="1">
+                        </div>
+
+                        <div>
+                            <label for="savingMonths">Number of Months</label>
+                            <input type="number" id="savingMonths" value="8" min="1" step="1">
+                        </div>
+
+                    </div>
+
+                    <button id="calculateButton" class="primary-button">Calculate Savings</button>
+
+                    <div class="saving-results">
+
+                        <div class="result-card">
+                            <span>Monthly Savings</span>
+                            <h2 id="monthlySaving">EGP 0</h2>
+                        </div>
+
+                        <div class="result-card">
+                            <span>Weekly Savings</span>
+                            <h2 id="weeklySaving">EGP 0</h2>
+                        </div>
+
+                        <div class="result-card">
+                            <span>Daily Savings</span>
+                            <h2 id="dailySaving">EGP 0</h2>
+                        </div>
+
+                    </div>
+
+                    <p id="savingMessage"></p>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+
+            <footer>
+                Masrofy — Smart money, better future.
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
